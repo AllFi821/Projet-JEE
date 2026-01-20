@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/template/page-standard.xhtml">
+
+	<ui:define name="titre">
+		<h:outputText
+			value="#{modelMouvement.courant.id == null ? 'Ajouter un mouvement' : 'Modifier un mouvement'}" />
+	</ui:define>
+
+	<ui:define name="contenu">
+
+		<h:form>
+
+			<h:messages globalOnly="true" style="color:red;" />
+
+			<h:panelGrid columns="2" cellpadding="5">
+
+				<h:outputLabel for="montant" value="Montant :" />
+				<h:inputText id="montant" value="#{modelMouvement.courant.montant}"
+					required="true">
+					<f:validateDoubleRange minimum="0.01" />
+				</h:inputText>
+
+				<h:outputLabel for="dateVersement" value="Date de versement :" />
+				<h:inputText id="dateVersement"
+					value="#{modelMouvement.courant.dateVersement}" required="true">
+					<f:convertDateTime pattern="dd/MM/yyyy" />
+				</h:inputText>
+
+
+				<h:outputLabel for="parent" value="Parent associé :" />
+				<h:selectOneMenu id="parent"
+					value="#{modelMouvement.courant.parent}" required="true"
+					converter="#{converterToString}">
+					<f:selectItem itemLabel="-- Sélectionner --" itemValue="" />
+					<f:selectItems value="#{modelMouvement.parents}" var="p"
+						itemValue="#{p}" itemLabel="#{p.nom} #{p.prenom}" />
+				</h:selectOneMenu>
+
+
+			</h:panelGrid>
+
+			<br />
+			<h:commandButton value="Valider"
+				action="#{modelMouvement.validerMiseAJour}" />
+			<h:button value="Retour à la liste" outcome="liste" />
+
+		</h:form>
+
+		<h:outputScript target="body">
+			$(function() {
+				$("[id$='dateVersement']").datepicker($.extend({}, $.datepicker.regional['fr'], {
+					changeMonth: true,
+					changeYear: true,
+					yearRange: "2000:2030",
+					showButtonPanel: true
+				}));
+			});
+		</h:outputScript>
+
+
+	</ui:define>
+
+</ui:composition>

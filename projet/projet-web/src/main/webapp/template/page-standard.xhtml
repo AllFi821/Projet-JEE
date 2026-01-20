@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title><ui:insert name="titre">Titre</ui:insert></title>
+
+	<h:outputStylesheet name="styles.css" library="css" />
+
+	<!-- jQuery et jQuery UI -->
+	<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.6.0.js"
+		type="text/javascript"></script>
+	<script
+		src="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/jquery-ui.js"
+		type="text/javascript"></script>
+	<link rel="stylesheet"
+		href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/themes/smoothness/jquery-ui.css" />
+
+	<!-- JS personnalisé (ex: datepicker en français) -->
+	<h:outputScript name="datepicker-fr.js" library="js" />
+
+	<ui:insert name="head" />
+</h:head>
+
+<h:body>
+
+	<ui:debug hotkey="x"
+		rendered="#{initParam['javax.faces.PROJECT_STAGE'] == 'Development'}" />
+
+	<div id="body">
+
+		<!-- En-tête / Menu -->
+		<div id="header">
+
+			<h:outputText value=" " rendered="#{not compteActif.loggedIn}" />
+
+
+
+			<h:form rendered="#{compteActif.loggedIn}">
+
+				<!-- Liens visibles pour tous -->
+				<h:link outcome="home" value="Accueil" />
+
+				<!-- Section Parent -->
+				<h:panelGroup
+					rendered="#{compteActif.loggedIn and not compteActif.admin}">
+					<h:outputText value="| " />
+					<h:link outcome="enfants" value="Mes enfants"
+						title="Ajouter ou consulter mes enfants" />
+					<h:outputText value="| " />
+					<h:link outcome="mouvements" value="Mes paiements"
+						title="Ajouter ou consulter mes paiements" />
+					<h:outputText value="| " />
+				</h:panelGroup>
+
+				<!-- Section Gestionnaire -->
+				<h:panelGroup rendered="#{compteActif.admin}">
+					<h:outputText value="| " />
+					<h:link outcome="comptes" value="Comptes" />
+					<h:outputText value="| " />
+					<h:link outcome="parents" value="Parents" />
+					<h:outputText value="| " />
+					<h:link outcome="enfants" value="Enfants" />
+					<h:outputText value="| " />
+					<h:link outcome="classes" value="Classes" />
+					<h:outputText value="| " />
+					<h:link outcome="creneaux" value="Créneaux" />
+					<h:outputText value="| " />
+					<h:link outcome="mouvements" value="Versements" />
+					<h:outputText value="| " />
+				</h:panelGroup>
+
+				<!-- Déconnexion -->
+				<h:commandLink action="#{compteActif.disconnect()}"
+					value="Déconnexion" />
+			</h:form>
+		</div>
+
+
+		<!-- Titre de la page -->
+		<h1>
+			<ui:insert name="titre">Titre absent</ui:insert>
+		</h1>
+
+		<!-- Messages JSF -->
+		<h:messages globalOnly="false" errorClass="error" infoClass="info"
+			warnClass="warning" styleClass="messages" />
+
+		<!-- Contenu de la page -->
+		<div id="content">
+			<ui:insert name="contenu">
+                Contenu absent
+            </ui:insert>
+		</div>
+
+		<!-- Pied de page -->
+		<div id="footer">
+			©
+			<h:outputText value="#{utilJsf.now()}">
+				<f:convertDateTime pattern="yyyy" />
+			</h:outputText>
+			- #{initParam['site.name']}
+		</div>
+
+	</div>
+
+</h:body>
+</html>

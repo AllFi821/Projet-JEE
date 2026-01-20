@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition template="/template/page-standard.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+	<ui:define name="titre">Enfant</ui:define>
+
+	<ui:define name="contenu">
+
+		<f:metadata>
+			<f:viewParam name="id" value="#{modelEnfant.idParam}" />
+			<f:event type="preRenderView"
+				listener="#{modelEnfant.actualiserCourant}" />
+		</f:metadata>
+
+
+		<h:form id="form">
+
+			<h:messages globalOnly="true" style="color:red;" />
+
+			<h:panelGrid columns="2" cellpadding="5">
+
+				<h:outputLabel for="nom" value="Nom :" />
+				<h:inputText id="nom" value="#{modelEnfant.courant.nom}"
+					required="true" maxlength="50" />
+
+				<h:outputLabel for="prenom" value="Prénom :" />
+				<h:inputText id="prenom" value="#{modelEnfant.courant.prenom}"
+					required="true" maxlength="50" />
+
+				<h:outputLabel for="dateNaissance" value="Date de naissance :" />
+				<h:inputText id="dateNaissance"
+					value="#{modelEnfant.courant.dateNaissance}" required="true">
+					<f:convertDateTime pattern="dd/MM/yyyy" />
+				</h:inputText>
+
+				<h:outputLabel for="etablissement" value="Établissement :" />
+				<h:inputText id="etablissement"
+					value="#{modelEnfant.courant.etablissement}" maxlength="100" />
+				<br />
+				<br />
+
+				<!-- Niveau scolaire -->
+				<h:outputLabel for="niveau" value="Niveau scolaire :" />
+				<h:selectOneMenu id="niveau" value="#{modelEnfant.courant.niveau}"
+					required="true">
+					<f:selectItem itemLabel="-- Sélectionner --" itemValue="" />
+					<f:selectItem itemLabel="6e" itemValue="6e" />
+					<f:selectItem itemLabel="5e" itemValue="5e" />
+					<f:selectItem itemLabel="4e" itemValue="4e" />
+					<f:selectItem itemLabel="3e" itemValue="3e" />
+					<f:selectItem itemLabel="Seconde" itemValue="Seconde" />
+					<f:selectItem itemLabel="Première" itemValue="Première" />
+					<f:selectItem itemLabel="Terminale" itemValue="Terminale" />
+					<f:ajax render="blocPrix blocCreneau" execute="@this"
+						listener="#{modelEnfant.actualiserCreneauxFiltres}" />
+				</h:selectOneMenu>
+				<br />
+
+				<!-- Créneau dynamique -->
+				<h:panelGroup id="blocCreneau" layout="block">
+					<h:outputLabel for="creneau" value="Créneau souhaité :" />
+					<h:panelGroup>
+						<h:selectOneMenu id="creneau"
+							value="#{modelEnfant.courant.creneau}"
+							converter="#{converterToString}">
+							<f:selectItem itemLabel="-- Sélectionner --" itemValue="#{null}" />
+							<f:selectItems value="#{modelEnfant.creneauxDisponiblesFiltres}"
+								var="c" itemValue="#{c}" itemLabel="#{c.libelle}" />
+						</h:selectOneMenu>
+
+						<h:outputText
+							value=" Aucun créneau n'est disponible pour ce niveau."
+							rendered="#{empty modelEnfant.creneauxDisponiblesFiltres}"
+							style="color: red; font-style: italic; margin-left: 10px;" />
+					</h:panelGroup>
+				</h:panelGroup>
+
+
+				<br />
+
+				<!-- Mode de paiement -->
+				<h:outputLabel for="modePaiement" value="Mode de paiement :" />
+				<h:selectOneMenu id="modePaiement"
+					value="#{modelEnfant.courant.modePaiement}" required="true">
+					<f:selectItem itemLabel="-- Sélectionner --" itemValue="" />
+					<f:selectItem itemLabel="Espèce" itemValue="Espèce" />
+					<f:selectItem itemLabel="Chèque" itemValue="Chèque" />
+					<f:selectItem itemLabel="Versement" itemValue="Versement" />
+					<f:ajax render="blocVersements blocPrix" execute="@this" />
+				</h:selectOneMenu>
+				<br />
+
+				<!-- Nombre de versements -->
+				<h:panelGroup id="blocVersements"
+					style="#{modelEnfant.courant.modePaiement eq 'Versement' ? '' : 'display:none'}">
+					<h:outputLabel for="nombreVersements"
+						value="Nombre de versements :" />
+					<h:selectOneMenu id="nombreVersements"
+						value="#{modelEnfant.courant.nombreVersements}">
+						<f:selectItem itemLabel="Comptant" itemValue="1" />
+						<f:selectItem itemLabel="2 versements" itemValue="2" />
+						<f:selectItem itemLabel="3 versements" itemValue="3" />
+						<f:selectItem itemLabel="4 versements" itemValue="4" />
+						<f:selectItem itemLabel="5 versements" itemValue="5" />
+						<f:selectItem itemLabel="6 versements" itemValue="6" />
+					</h:selectOneMenu>
+				</h:panelGroup>
+
+				<!-- Tarif -->
+				<h:panelGroup id="blocPrix">
+					<h:outputLabel value="Prix : " />
+					<h:outputText
+						value="#{modelEnfant.getTarifParNiveau(modelEnfant.courant.niveau)}">
+						<f:convertNumber type="currency" currencySymbol="€" />
+					</h:outputText>
+				</h:panelGroup>
+
+			</h:panelGrid>
+
+			<br />
+
+			<h:commandButton value="Valider"
+				action="#{modelEnfant.validerMiseAJour}" />
+			<h:button value="Retour à la liste" outcome="enfants" />
+
+		</h:form>
+
+		<!-- Datepicker JS -->
+		<h:outputScript target="body">
+			$(function() {
+				$("[id$='dateNaissance']").datepicker($.extend({}, $.datepicker.regional['fr'], {
+					changeMonth: true,
+					changeYear: true,
+					yearRange: "1920:2025",
+					showButtonPanel: true
+				}));
+			});
+		</h:outputScript>
+
+	</ui:define>
+
+</ui:composition>

@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/template/page-standard.xhtml">
+
+	<ui:define name="titre">
+		<h:outputText
+			value="#{modelClasse.courant.id == null ? 'Ajouter une classe' : 'Modifier une classe'}" />
+	</ui:define>
+
+	<ui:define name="contenu">
+
+		<f:metadata>
+			<f:viewParam name="id" value="#{modelClasse.courant.id}" />
+			<f:event type="preRenderView"
+				listener="#{modelClasse.actualiserCourant}" />
+		</f:metadata>
+
+		<h:form>
+
+			<h:messages globalOnly="true" style="color:red;" />
+
+			<h:panelGrid columns="2" cellpadding="5">
+
+				<h:outputLabel for="niveau" value="Niveau :" />
+				<h:inputText id="niveau" value="#{modelClasse.courant.niveau}"
+					required="true" maxlength="10" />
+
+				<h:outputLabel for="capacite" value="Capacité :" />
+				<h:inputText id="capacite" value="#{modelClasse.courant.capacite}"
+					required="true">
+					<f:validateLongRange minimum="1" />
+				</h:inputText>
+
+			</h:panelGrid>
+
+			<br />
+
+			<h:commandButton value="Valider"
+				action="#{modelClasse.validerMiseAJour}" />
+			<h:button value="Retour à la liste" outcome="liste" />
+
+		</h:form>
+
+	</ui:define>
+
+</ui:composition>

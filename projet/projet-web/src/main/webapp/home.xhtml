@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition template="/template/page-standard.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+	<f:metadata>
+		<f:viewAction action="#{utilJsf.messageFromRequestAttribute()}" />
+	</f:metadata>
+
+	<ui:define name="titre">Accueil</ui:define>
+
+	<ui:define name="contenu">
+
+		<h:form>
+
+			<h1>Bienvenue sur le système de gestion des cours de soutien</h1>
+
+			<h:panelGroup>
+				<h:outputText
+					value="Cette application permet à notre association de gérer les inscriptions, les créneaux de cours, et les paiements des familles pour les séances de soutien scolaire." />
+			</h:panelGroup>
+
+			<br />
+
+			<h:panelGroup>
+				<h2>Fonctionnalités principales</h2>
+				<ul>
+					<li><h:outputText
+							value="Gestion des parents et de leurs enfants" /></li>
+					<li><h:outputText
+							value="Inscription des enfants à un créneau unique selon leur niveau" /></li>
+					<li><h:outputText
+							value="Affectation à une classe avec capacité limitée" /></li>
+					<li><h:outputText
+							value="Suivi des versements et du montant restant dû" /></li>
+					<li><h:outputText
+							value="Consultation et gestion des mouvements financiers" /></li>
+				</ul>
+			</h:panelGroup>
+
+			<br />
+
+			<h:panelGroup>
+				<h2>Accès rapide</h2>
+				<h:commandLink value="Gérer les parents" action="parents" />
+				<br />
+				<h:commandLink value="Gérer les enfants" action="enfants" />
+				<br />
+				<h:commandLink value="Gérer les créneaux" action="creneaux" />
+				<br />
+				<h:commandLink value="Gérer les classes" action="classes" />
+				<br />
+				<h:commandLink value="Suivre les paiements" action="mouvements" />
+			</h:panelGroup>
+
+			<br />
+
+			<h:panelGroup>
+				<h2>Besoin d’aide ?</h2>
+				<h:outputText
+					value="Contactez un gestionnaire ou consultez la documentation interne de l'association." />
+			</h:panelGroup>
+
+		</h:form>
+
+	</ui:define>
+
+</ui:composition>

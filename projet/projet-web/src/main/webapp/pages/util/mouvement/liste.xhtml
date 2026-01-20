@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/template/page-standard.xhtml">
+
+	<ui:define name="titre">Mes paiements</ui:define>
+
+	<ui:define name="contenu">
+
+		<h:form>
+
+			<h:dataTable value="#{modelMouvement.listePourParentActif}"
+				var="item" styleClass="liste" rowClasses="impair, pair"
+				columnClasses="left,center,center,center">
+
+				<h:column>
+					<f:facet name="header">Date</f:facet>
+					<h:outputText value="#{item.dateVersement}">
+						<f:convertDateTime pattern="dd/MM/yyyy" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">Montant</f:facet>
+					<h:outputText value="#{item.montant}">
+						<f:convertNumber type="currency" currencySymbol="€" />
+					</h:outputText>
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">Type</f:facet>
+					#{item.enfant.modePaiement}
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">Actions</f:facet>
+					<h:commandButton action="#{modelMouvement.supprimer(item)}"
+						value="Supprimer"
+						onclick="return confirm('Confirmez-vous la suppression ?')"
+						image="#{resource['images:supprimer.png']}" title="Supprimer"
+						styleClass="image-action">
+						<f:ajax render="@form" execute="@form" />
+					</h:commandButton>
+				</h:column>
+
+			</h:dataTable>
+
+			<br />
+			<h:button value="Ajouter un paiement" outcome="formulaire" />
+
+		</h:form>
+
+	</ui:define>
+
+</ui:composition>

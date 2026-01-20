@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config version="2.2"
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+                                  http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd">
+
+	<navigation-rule>
+		<from-view-id>*</from-view-id>
+
+		<!-- Accueil / Connexion -->
+		<navigation-case>
+			<from-outcome>home</from-outcome>
+			<to-view-id>/home.xhtml</to-view-id>
+		</navigation-case>
+
+		<navigation-case>
+			<from-outcome>connexion</from-outcome>
+			<to-view-id>/connexion.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+
+		<navigation-case>
+			<from-outcome>comptes</from-outcome>
+			<to-view-id>/pages/admin/compte/liste.xhtml</to-view-id>
+		</navigation-case>
+
+		<!-- Parents -->
+		<navigation-case>
+			<from-outcome>parents</from-outcome>
+			<to-view-id>/pages/admin/parent/liste.xhtml</to-view-id>
+		</navigation-case>
+
+		<navigation-case>
+			<from-outcome>formulaireParent</from-outcome>
+			<to-view-id>/pages/admin/parent/formulaire.xhtml</to-view-id>
+		</navigation-case>
+
+
+		<!-- Enfants -->
+		<navigation-case>
+			<from-outcome>enfants</from-outcome>
+			<to-view-id>
+				#{compteActif.admin ? '/pages/admin/enfant/liste.xhtml' :
+				'/pages/util/enfant/liste.xhtml'}
+			</to-view-id>
+			<redirect />
+		</navigation-case>
+
+		<navigation-case>
+			<from-outcome>formulaireEnfant</from-outcome>
+			<to-view-id>/pages/admin/enfant/formulaire.xhtml</to-view-id>
+		</navigation-case>
+
+		<!-- Classes -->
+		<navigation-case>
+			<from-outcome>classes</from-outcome>
+			<to-view-id>/pages/admin/classe/liste.xhtml</to-view-id>
+		</navigation-case>
+
+		<navigation-case>
+			<from-outcome>formulaireClasse</from-outcome>
+			<to-view-id>/pages/admin/classe/formulaire.xhtml</to-view-id>
+		</navigation-case>
+
+		<!-- Créneaux -->
+		<navigation-case>
+			<from-outcome>creneaux</from-outcome>
+			<to-view-id>/pages/admin/creneau/liste.xhtml</to-view-id>
+		</navigation-case>
+
+		<navigation-case>
+			<from-outcome>formulaireCreneau</from-outcome>
+			<to-view-id>/pages/admin/creneau/formulaire.xhtml</to-view-id>
+		</navigation-case>
+
+		<!-- Mouvements -->
+		<navigation-case>
+			<from-outcome>mouvements</from-outcome>
+			<to-view-id>#{compteActif.admin ?
+				'/pages/admin/mouvement/liste.xhtml' :
+				'/pages/util/mouvement/liste.xhtml'}</to-view-id>
+		</navigation-case>
+
+		<navigation-case>
+			<from-outcome>formulaireMouvement</from-outcome>
+			<to-view-id>/pages/admin/mouvement/formulaire.xhtml</to-view-id>
+		</navigation-case>
+
+		<!-- Recapitulatif / info -->
+		<navigation-case>
+			<from-outcome>info</from-outcome>
+			<to-view-id>/pages/info.xhtml</to-view-id>
+		</navigation-case>
+
+	</navigation-rule>
+
+</faces-config>

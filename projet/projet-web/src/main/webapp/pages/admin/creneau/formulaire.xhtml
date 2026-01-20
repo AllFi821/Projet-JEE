@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/template/page-standard.xhtml">
+
+	<ui:define name="titre">
+		<h:outputText
+			value="#{modelCreneau.courant.id == null ? 'Ajouter un créneau' : 'Modifier un créneau'}" />
+	</ui:define>
+
+	<ui:define name="contenu">
+
+		<f:metadata>
+			<f:viewParam name="id" value="#{modelCreneau.idParam}" />
+			<f:event type="preRenderView"
+				listener="#{modelCreneau.actualiserCourant}" />
+		</f:metadata>
+
+		<h:form>
+
+			<h:messages globalOnly="true" style="color:red;" />
+
+			<h:panelGrid columns="2" cellpadding="5">
+
+				<h:outputLabel for="jour" value="Jour :" />
+				<h:selectOneMenu id="jour" value="#{modelCreneau.courant.jour}"
+					required="true">
+					<f:selectItem itemLabel="-- Sélectionner --" itemValue="" />
+					<f:selectItems value="#{modelCreneau.jours}" var="j"
+						itemValue="#{j}" itemLabel="#{j}" />
+				</h:selectOneMenu>
+
+				<h:outputLabel for="plageHoraire" value="Plage horaire :" />
+				<h:selectOneMenu id="plageHoraire"
+					value="#{modelCreneau.courant.plageHoraire}" required="true">
+					<f:selectItem itemLabel="-- Sélectionner --" itemValue="" />
+					<f:selectItems value="#{modelCreneau.plagesHoraires}" var="p"
+						itemValue="#{p}" itemLabel="#{p}" />
+				</h:selectOneMenu>
+
+				<h:outputLabel for="classe" value="Classe associée :" />
+				<h:selectOneMenu id="classe" value="#{modelCreneau.courant.classe}"
+					required="true" converter="#{converterToString}">
+					<f:selectItem itemLabel="-- Sélectionner --" itemValue="" />
+					<f:selectItems value="#{modelCreneau.classes}" var="c"
+						itemValue="#{c}" itemLabel="#{c.niveau} (#{c.capacite} élèves)" />
+				</h:selectOneMenu>				
+ 
+			</h:panelGrid>
+
+			<br />
+			<h:commandButton value="Valider"
+				action="#{modelCreneau.validerMiseAJour}" />
+			<h:button value="Retour à la liste" outcome="liste" />
+
+		</h:form>
+
+	</ui:define>
+
+</ui:composition>

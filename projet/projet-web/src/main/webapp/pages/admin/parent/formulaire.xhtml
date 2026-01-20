@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/template/page-standard.xhtml">
+
+	<ui:define name="titre">
+		<h:outputText
+			value="#{modelParent.courant.id == null ? 'Ajouter un parent' : 'Modifier un parent'}" />
+	</ui:define>
+
+	<ui:define name="contenu">
+
+		<f:metadata>
+			<f:viewParam name="id" value="#{modelParent.courant.id}" />
+			<f:event type="preRenderView"
+				listener="#{modelParent.actualiserCourant}" />
+		</f:metadata>
+
+		<h:form>
+
+			<h:messages globalOnly="true" style="color:red;" />
+			<h:messages globalOnly="false" style="color: green;" />
+
+			<h:panelGrid columns="2" cellpadding="5">
+
+				<h:outputLabel for="nom" value="Nom :" />
+				<h:inputText id="nom" value="#{modelParent.courant.nom}"
+					required="true" maxlength="50" />
+
+				<h:outputLabel for="prenom" value="Prénom :" />
+				<h:inputText id="prenom" value="#{modelParent.courant.prenom}"
+					required="true" maxlength="50" />
+
+				<h:outputLabel for="adressePostale" value="Adresse postale :" />
+				<h:inputText id="adressePostale"
+					value="#{modelParent.courant.adressePostale}" required="true"
+					maxlength="255" />
+
+				<h:outputLabel for="adresseEmail" value="E-mail :" />
+				<h:inputText id="adresseEmail"
+					value="#{modelParent.courant.adresseEmail}" required="true"
+					maxlength="255" />
+
+				<h:outputLabel for="telephone" value="Téléphone :" />
+				<h:inputText id="telephone" value="#{modelParent.courant.telephone}"
+					required="true" maxlength="15" />
+
+				<h:outputLabel for="compte" value="Compte associé :" />
+				<h:selectOneMenu id="compte" value="#{modelParent.courant.compte}"
+					required="true" converter="#{converterToString}">
+					<f:selectItem itemLabel="-- Sélectionner --" itemValue="" />
+					<f:selectItems value="#{modelParent.comptesUtilisateurs}" var="c"
+						itemValue="#{c}" itemLabel="#{c.pseudo}" />
+				</h:selectOneMenu>
+
+				<br />
+
+				<h:outputLabel value="Montant à payer :" />
+				<h:outputText id="montantRestant"
+					value="#{modelParent.montantRestantPourParent}">
+					<f:convertNumber type="currency" currencySymbol="€" />
+				</h:outputText>
+
+			</h:panelGrid>
+
+			<br />
+
+			<h:commandButton value="Valider"
+				action="#{modelParent.validerMiseAJour}" />
+			<h:button value="Retour à la liste" outcome="liste" />
+
+		</h:form>
+
+	</ui:define>
+
+</ui:composition>
